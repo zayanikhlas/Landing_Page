@@ -42,8 +42,8 @@ masterplan-data.json
 neighbourhood-polygons.json
 gen-paths.js
 analyze-*.js
-homePageSvg1.svg
-homePageSvg1-alt.svg
+/homePageSvg1.svg
+/homePageSvg1-alt.svg
 /masterplan.d874c5c8.jpg
 /masterplan-*.png
 /masterplan-*.jpg
