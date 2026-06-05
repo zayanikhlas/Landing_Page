@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --forest: #314d2d;
+  --forest-sage: #58a186;
+  --forest-dark: #1a2416;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-ink font-body antialiased;
+}
+
+@layer components {
+  .btn-pill {
+    @apply inline-flex items-center justify-center rounded-[120px] border border-forest px-[67px] py-[23px] text-sm font-body uppercase tracking-[1px] text-forest transition-all duration-300 hover:bg-forest hover:text-white;
+  }
+
+  .btn-pill-filled {
+    @apply inline-flex items-center justify-center rounded-[120px] bg-forest px-[67px] py-[23px] text-sm font-body uppercase tracking-[1px] text-white transition-all duration-300 hover:bg-forest-secondary;
+  }
+
+  .section-heading {
+    @apply font-display text-[40px] leading-[1.1] text-forest sm:text-[70px] lg:text-[90px];
+  }
+
+  .section-subheading {
+    @apply font-display text-[30px] leading-[1.2] text-forest sm:text-[35px];
+  }
+}
+
+/* Blob pulse animation */
+@keyframes pulse-blob {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+.blob {
+  animation: pulse-blob 4s ease-in-out infinite;
+}
+
+.blob-1 {
+  animation-delay: 0s;
+}
+.blob-2 {
+  animation-delay: 1s;
+}
+.blob-3 {
+  animation-delay: 2s;
+}
+.blob-4 {
+  animation-delay: 3s;
+}
+
+/* Hero letter animation */
+@keyframes letter-spacing-in {
+  from {
+    letter-spacing: 0.5em;
+    opacity: 0;
+  }
+  to {
+    letter-spacing: 0.05em;
+    opacity: 1;
+  }
+}
+
+.hero-text-animate {
+  animation: letter-spacing-in 1.5s ease-out forwards;
+}
+
+/* Scroll indicator bounce */
+@keyframes bounce-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+.scroll-bounce {
+  animation: bounce-slow 2s ease-in-out infinite;
+}
+
+/* Swiper overrides */
+.swiper-pagination-bullet {
+  background: #314d2d !important;
+  opacity: 0.4 !important;
+}
+
+.swiper-pagination-bullet-active {
+  opacity: 1 !important;
+}
+
+/* Masterplan section */
+.mp-container {
+  overflow-x: auto;
+  direction: ltr;
+  scrollbar-width: none;
+}
+
+.mp-container::-webkit-scrollbar {
+  display: none;
+}
+
+.overlayCover {
+  background-size: contain !important;
+}
+
+.toggler-masterplan > div::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: white;
+  border-radius: 40px;
+  transition: all 0.3s;
+  z-index: 0;
+}
+
+.toggler-masterplan.Amenities > div::before {
+  left: 50%;
+}
+
+.active-master {
+  color: rgb(49 77 45) !important;
+  transition: all 0.3s;
+}
